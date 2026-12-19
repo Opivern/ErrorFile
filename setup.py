@@ -8,7 +8,12 @@ CORE_DEPENDENCIES = []
 PLUGIN_DEPENDENCIES = {
     "pdf": ["pypdf2~=3.0.1"],
     "image": ["Pillow>=10.4.0,<10.5.0"],
-    "office": ["openpyxl~=3.1.2", "xlrd~=1.2.0", "python-docx~=0.8.11", "python-pptx~=1.0.2"],
+    "office": [
+        "openpyxl~=3.1.2",
+        "xlrd~=1.2.0",
+        "python-docx~=0.8.11",
+        "python-pptx~=1.0.2",
+    ],
     "archive": ["rarfile~=4.2", "py7zr~=0.20.8"],
     "media": ["mutagen~=1.47.0"],
 }

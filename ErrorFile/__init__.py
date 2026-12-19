@@ -282,11 +282,21 @@ def inspect_files(
             for future in as_completed(future_to_path):
                 unique_reports[future_to_path[future]] = future.result()
     elif staged_deep and normalized_mode == "deep":
-        staged_paths = [path for path in unique_paths if _path_matches_extensions(path, staged_extensions)]
-        passthrough_paths = [
-            path for path in unique_paths if not _path_matches_extensions(path, staged_extensions)
+        staged_paths = [
+            path
+            for path in unique_paths
+            if _path_matches_extensions(path, staged_extensions)
         ]
-        fast_reports = _run_reports(staged_paths, "fast", signature_precheck) if staged_paths else {}
+        passthrough_paths = [
+            path
+            for path in unique_paths
+            if not _path_matches_extensions(path, staged_extensions)
+        ]
+        fast_reports = (
+            _run_reports(staged_paths, "fast", signature_precheck)
+            if staged_paths
+            else {}
+        )
         deep_targets = [path for path, report in fast_reports.items() if report.ok]
         deep_reports = _run_reports(deep_targets, "deep", False) if deep_targets else {}
         passthrough_reports = (

@@ -1,5 +1,5 @@
 from importlib import import_module
-from typing import Dict, Iterable, List, Tuple
+from typing import Dict, Iterable, List
 
 from .base import InspectorCallable
 

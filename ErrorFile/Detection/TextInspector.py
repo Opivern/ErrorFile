@@ -351,7 +351,7 @@ def check_yaml_file(file_path, mode="deep"):
 
 def check_msg_file(file_path, mode="deep"):
     """Check .msg (OLE Compound File) header validity."""
-    ole_signature = b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1"
+    ole_signature = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
     try:
         with open(file_path, "rb") as msg_file:
             header = msg_file.read(8)
@@ -389,7 +389,9 @@ def check_sqlite_file(file_path, mode="deep"):
 
     try:
         with sqlite3.connect(file_path) as conn:
-            pragma = "PRAGMA quick_check;" if mode == "fast" else "PRAGMA integrity_check;"
+            pragma = (
+                "PRAGMA quick_check;" if mode == "fast" else "PRAGMA integrity_check;"
+            )
             row = conn.execute(pragma).fetchone()
     except sqlite3.DatabaseError as exc:
         return fail_finding(

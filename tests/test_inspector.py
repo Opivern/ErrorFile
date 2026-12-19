@@ -334,9 +334,7 @@ class TestFileInspector(unittest.TestCase):
         toml_good = Path(cls.temp_dir) / "good.toml"
         toml_bad = Path(cls.temp_dir) / "bad.toml"
         toml_good.write_text(
-            'title = "Example"\n'
-            "[owner]\n"
-            'name = "alice"\n',
+            'title = "Example"\n' "[owner]\n" 'name = "alice"\n',
             encoding="utf-8",
         )
         toml_bad.write_text('title = "Example"\nowner = [\n', encoding="utf-8")
@@ -356,7 +354,7 @@ class TestFileInspector(unittest.TestCase):
 
         msg_good = Path(cls.temp_dir) / "good.msg"
         msg_bad = Path(cls.temp_dir) / "bad.msg"
-        msg_good.write_bytes(b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1" + b"\x00" * 64)
+        msg_good.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 64)
         msg_bad.write_text("not a msg", encoding="utf-8")
         cls._register(".msg", msg_good, msg_bad)
 
@@ -431,7 +429,16 @@ class TestFileInspector(unittest.TestCase):
         self.assertFalse(is_ok, "Corrupted RAR should fail.")
 
     def test_compressed_files(self):
-        for ext in (".gz", ".bz2", ".xz", ".tar", ".tar.gz", ".tar.bz2", ".tar.xz", ".7z"):
+        for ext in (
+            ".gz",
+            ".bz2",
+            ".xz",
+            ".tar",
+            ".tar.gz",
+            ".tar.bz2",
+            ".tar.xz",
+            ".7z",
+        ):
             with self.subTest(ext=ext):
                 is_ok, message = inspect_file(self.good_files[ext])
                 self.assertTrue(is_ok, f"{ext} should pass: {message}")
