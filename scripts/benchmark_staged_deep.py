@@ -9,9 +9,9 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from ErrorFile import inspect_files
-from PIL import Image
-from PyPDF2 import PdfWriter
+from ErrorFile import inspect_files  # noqa: E402
+from PIL import Image  # noqa: E402
+from PyPDF2 import PdfWriter  # noqa: E402
 
 
 def _create_good_png(path: Path) -> None:
@@ -163,12 +163,16 @@ def main() -> None:
     staged_tput = args.samples / staged_med
 
     print("ErrorFile staged_deep benchmark")
-    print(f"samples={args.samples} bad_ratio={args.bad_ratio:.2f} workers={args.workers}")
+    print(
+        f"samples={args.samples} bad_ratio={args.bad_ratio:.2f} workers={args.workers}"
+    )
     print(f"signature_precheck={signature_precheck}")
     print(f"deep_only_times={', '.join(format_seconds(t) for t in normal_times)}")
     print(f"staged_deep_times={', '.join(format_seconds(t) for t in staged_times)}")
     print(f"deep_only_median={format_seconds(normal_med)} ({normal_tput:.1f} files/s)")
-    print(f"staged_deep_median={format_seconds(staged_med)} ({staged_tput:.1f} files/s)")
+    print(
+        f"staged_deep_median={format_seconds(staged_med)} ({staged_tput:.1f} files/s)"
+    )
     print(f"speedup={speedup:.2f}x")
 
 

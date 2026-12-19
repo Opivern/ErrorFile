@@ -43,8 +43,8 @@ def _is_mp3(header: bytes) -> bool:
 
 
 SIGNATURE_CHECKERS = {
-    ".jpg": _starts_with(b"\xFF\xD8\xFF"),
-    ".jpeg": _starts_with(b"\xFF\xD8\xFF"),
+    ".jpg": _starts_with(b"\xff\xd8\xff"),
+    ".jpeg": _starts_with(b"\xff\xd8\xff"),
     ".png": _starts_with(b"\x89PNG\r\n\x1a\n"),
     ".gif": _starts_with(b"GIF87a", b"GIF89a"),
     ".bmp": _starts_with(b"BM"),
@@ -59,10 +59,10 @@ SIGNATURE_CHECKERS = {
     ".pptx": _starts_with(b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08"),
     ".rar": _starts_with(b"Rar!\x1a\x07\x00", b"Rar!\x1a\x07\x01\x00"),
     ".7z": _starts_with(b"7z\xbc\xaf'\x1c"),
-    ".gz": _starts_with(b"\x1F\x8B"),
+    ".gz": _starts_with(b"\x1f\x8b"),
     ".bz2": _starts_with(b"BZh"),
-    ".xz": _starts_with(b"\xFD7zXZ\x00"),
-    ".tar.xz": _starts_with(b"\xFD7zXZ\x00"),
+    ".xz": _starts_with(b"\xfd7zXZ\x00"),
+    ".tar.xz": _starts_with(b"\xfd7zXZ\x00"),
     ".mp3": _is_mp3,
     ".mp4": _is_mp4,
     ".flac": _starts_with(b"fLaC"),
@@ -73,7 +73,7 @@ SIGNATURE_CHECKERS = {
     and header[8:12] == b"WAVE",
     ".sqlite": _starts_with(b"SQLite format 3\x00"),
     ".db": _starts_with(b"SQLite format 3\x00"),
-    ".msg": _starts_with(b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1"),
+    ".msg": _starts_with(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"),
 }
 
 
