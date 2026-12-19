@@ -25,7 +25,7 @@ setup(
     description="Python library for detecting corrupted files across multiple formats.",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/Hellohistory/Errorfile",
+    url="https://github.com/Opivern/ErrorFile",
     classifiers=[
         "Development Status :: 3 - Alpha",
         "Intended Audience :: Developers",
@@ -48,7 +48,7 @@ setup(
         "all": all_dependencies,
     },
     project_urls={
-        "Bug Reports": "https://github.com/Hellohistory/Errorfile/issues",
-        "Source": "https://github.com/Hellohistory/Errorfile",
+        "Bug Reports": "https://github.com/Opivern/ErrorFile/issues",
+        "Source": "https://github.com/Opivern/ErrorFile",
     },
 )
